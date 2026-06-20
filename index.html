@@ -1,0 +1,710 @@
+﻿<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medina Home Tekstil | Premium Ev Tekstili & Pərdə</title>
+  <meta name="description" content="Medina Home Tekstil — Azerbaijan premium ev tekstili, pərdə, yataq dəsti kolleksiyaları."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ===== TOPBAR ===== -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="tel:+994507775622" class="tb-item">
+          <i class="fas fa-phone-alt"></i><span>+994 50 777 56 22</span>
+        </a>
+        <a href="https://wa.me/994507775622" class="tb-item tb-wa" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+          <span data-az="WhatsApp sifariş" data-en="WhatsApp order" data-ru="Заказ WhatsApp">WhatsApp sifariş</span>
+        </a>
+        <span class="tb-item tb-delivery">
+          <i class="fas fa-truck-fast"></i>
+          <span data-az="100 AZN-dən pulsuz çatdırılma" data-en="Free delivery from 100 AZN" data-ru="Бесплатная доставка от 100 AZN">100 AZN-dən pulsuz çatdırılma</span>
+        </span>
+      </div>
+      <div class="topbar-right">
+        <div class="pay-area">
+          <div class="pay-card-visa">VISA</div>
+          <div class="pay-card-mc"><span>M</span><span>C</span></div>
+          <div class="pay-installment">
+            <i class="fas fa-percent"></i>
+            <span data-az="0% faizlə 12 aya" data-en="0% for 12 months" data-ru="0% на 12 месяцев">0% faizlə 12 aya</span>
+          </div>
+        </div>
+        <div class="lang-sw">
+          <button class="lbtn active" data-lang="az">🇦🇿 AZ</button>
+          <button class="lbtn" data-lang="en">🇬🇧 EN</button>
+          <button class="lbtn" data-lang="ru">🇷🇺 RU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#hero" class="logo">
+        <img src="medina-logo.png" alt="Medina Home Tekstil" class="logo-img"/>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#hero" class="nl" data-az="Ana Səhifə" data-en="Home" data-ru="Главная">Ana Səhifə</a>
+        <a href="#products" class="nl" data-az="Məhsullar" data-en="Products" data-ru="Товары">Məhsullar</a>
+        <a href="#curtains" class="nl" data-az="Pərdələr" data-en="Curtains" data-ru="Шторы">Pərdələr</a>
+        <a href="#partners" class="nl" data-az="Partnyorlar" data-en="Partners" data-ru="Партнёры">Partnyorlar</a>
+        <a href="#about" class="nl" data-az="Haqqımızda" data-en="About" data-ru="О нас">Haqqımızda</a>
+        <a href="#contact" class="nl" data-az="Əlaqə" data-en="Contact" data-ru="Контакт">Əlaqə</a>
+      </nav>
+
+      <div class="h-actions">
+        <a href="https://www.instagram.com/medina_home_textil/" target="_blank" class="h-btn" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <button class="h-btn cart-trigger" id="cartOpen" aria-label="Səbət">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </button>
+        <button class="burger" id="burger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== CART SIDEBAR ===== -->
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cs-head">
+    <h3 data-az="Səbətim" data-en="My Cart" data-ru="Моя корзина">Səbətim</h3>
+    <button class="cs-close" id="cartClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cs-body" id="cartBody">
+    <div class="cs-empty" id="cartEmpty">
+      <i class="fas fa-shopping-bag"></i>
+      <p data-az="Səbət boşdur" data-en="Cart is empty" data-ru="Корзина пуста">Səbət boşdur</p>
+    </div>
+  </div>
+  <div class="cs-foot" id="cartFoot">
+    <div class="cs-total-row">
+      <span data-az="Cəmi" data-en="Total" data-ru="Итого">Cəmi</span>
+      <strong id="cartTotal">0 AZN</strong>
+    </div>
+    <div class="cs-install" id="cartInstall"></div>
+    <a class="btn btn-wa btn-full" id="csWaBtn" href="https://wa.me/994507775622" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+      <span data-az="WhatsApp ilə Sifariş Et" data-en="Order via WhatsApp" data-ru="Заказать в WhatsApp">WhatsApp ilə Sifariş Et</span>
+    </a>
+    <a class="btn btn-gold btn-full" href="#contact" onclick="closeCart()">
+      <i class="fas fa-paper-plane"></i>
+      <span data-az="Forma ilə Sifariş Et" data-en="Order via Form" data-ru="Заказать через форму">Forma ilə Sifariş Et</span>
+    </a>
+  </div>
+</aside>
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-img">
+    <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260614_182135_38097c94-aa41-4eff-ac9b-490e08d8bf5f.png" alt="Medina Home Tekstil" onerror="this.parentElement.classList.add('hero-fallback')"/>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span>🇦🇿</span>
+      <span data-az="Made in Azerbaijan" data-en="Made in Azerbaijan" data-ru="Сделано в Азербайджане">Made in Azerbaijan</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-az="Evinizi" data-en="Transform" data-ru="Преобразите">Evinizi</span><br/>
+      <em data-az="Gözəlliyə" data-en="Your Home" data-ru="Ваш Дом">Gözəlliyə</em><br/>
+      <span data-az="Bürüyün" data-en="with Luxury" data-ru="с Роскошью">Bürüyün</span>
+    </h1>
+    <p class="hero-sub" data-az="Premium tekstil və pərdə kolleksiyaları" data-en="Premium textile and curtain collections" data-ru="Премиальные коллекции текстиля и штор">
+      Premium tekstil və pərdə kolleksiyaları
+    </p>
+    <div class="hero-btns">
+      <a href="#products" class="btn btn-gold" data-az="Kolleksiyaya Bax" data-en="View Collection" data-ru="Смотреть коллекцию">Kolleksiyaya Bax</a>
+      <a href="#contact" class="btn btn-outline-w" data-az="Bizimlə Əlaqə" data-en="Contact Us" data-ru="Связаться">Bizimlə Əlaqə</a>
+    </div>
+  </div>
+  <div class="hero-scroll-ind"><div></div></div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features-bar" id="about">
+  <div class="container">
+    <div class="fb-grid">
+      <div class="fb-item" data-aos>
+        <div class="fb-icon"><i class="fas fa-crown"></i></div>
+        <div>
+          <h4 data-az="Premium Keyfiyyət" data-en="Premium Quality" data-ru="Премиум качество">Premium Keyfiyyət</h4>
+          <p data-az="ISO sertifikatlı materiallar" data-en="ISO certified materials" data-ru="Материалы с сертификатом ISO">ISO sertifikatlı materiallar</p>
+        </div>
+      </div>
+      <div class="fb-item" data-aos>
+        <div class="fb-icon"><i class="fas fa-truck-fast"></i></div>
+        <div>
+          <h4 data-az="Sürətli Çatdırılma" data-en="Fast Delivery" data-ru="Быстрая доставка">Sürətli Çatdırılma</h4>
+          <p data-az="Bütün Azərbaycana" data-en="Across Azerbaijan" data-ru="По всему Азербайджану">Bütün Azərbaycana</p>
+        </div>
+      </div>
+      <div class="fb-item" data-aos>
+        <div class="fb-icon"><i class="fas fa-percent"></i></div>
+        <div>
+          <h4 data-az="12 Aya Böl" data-en="12-Month Installment" data-ru="12-месячная рассрочка">12 Aya Böl</h4>
+          <p data-az="0% faizlə ödəniş" data-en="0% interest payment" data-ru="Платёж без процентов">0% faizlə ödəniş</p>
+        </div>
+      </div>
+      <div class="fb-item" data-aos>
+        <div class="fb-icon"><i class="fas fa-headset"></i></div>
+        <div>
+          <h4 data-az="7/24 Dəstək" data-en="7/24 Support" data-ru="Поддержка 7/24">7/24 Dəstək</h4>
+          <p data-az="Həmişə sizinlə" data-en="Always with you" data-ru="Всегда с вами">Həmişə sizinlə</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-box" data-aos>
+        <div class="stat-val"><span class="counter" data-to="500">0</span>+</div>
+        <p data-az="Məmnun Müştəri" data-en="Happy Customers" data-ru="Довольных клиентов">Məmnun Müştəri</p>
+      </div>
+      <div class="stat-box" data-aos>
+        <div class="stat-val"><span class="counter" data-to="1200">0</span>+</div>
+        <p data-az="Satılmış Məhsul" data-en="Products Sold" data-ru="Продано товаров">Satılmış Məhsul</p>
+      </div>
+      <div class="stat-box" data-aos>
+        <div class="stat-val"><span class="counter" data-to="5">0</span>+</div>
+        <p data-az="İl Təcrübə" data-en="Years Experience" data-ru="Лет опыта">İl Təcrübə</p>
+      </div>
+      <div class="stat-box" data-aos>
+        <div class="stat-val"><span class="counter" data-to="50">0</span>+</div>
+        <p data-az="Kolleksiya" data-en="Collections" data-ru="Коллекций">Kolleksiya</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="sec-head" data-aos>
+      <div class="sec-label" data-az="Kolleksiya" data-en="Collection" data-ru="Коллекция">Kolleksiya</div>
+      <h2 data-az="Tekstil Məhsulları" data-en="Textile Products" data-ru="Текстильные изделия">Tekstil Məhsulları</h2>
+      <div class="gold-line"><span></span><i class="fas fa-gem"></i><span></span></div>
+    </div>
+    <div class="products-grid">
+
+      <div class="pc" data-aos>
+        <div class="pc-img-wrap">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142402_9755ddd0-6d66-4ac3-9436-fe2ad637f7a7.png" alt="Lüks Yataq Dəsti"
+               onerror="handleImgError(this)"/>
+          <span class="pc-badge" data-az="Ən çox satılan" data-en="Best seller" data-ru="Хит продаж">Ən çox satılan</span>
+        </div>
+        <div class="pc-info">
+          <h3 data-az="Lüks Yataq Dəsti" data-en="Luxury Bed Set" data-ru="Роскошный комплект">Lüks Yataq Dəsti</h3>
+          <p data-az="Premium pambıq, ipək kimi yumşaq" data-en="Premium cotton, silk-soft feel" data-ru="Премиум хлопок, нежный как шёлк">Premium pambıq, ipək kimi yumşaq</p>
+          <div class="pc-price-row">
+            <div>
+              <div class="pc-price">149 AZN</div>
+              <div class="pc-install">12 aya: 12.42 AZN/ay</div>
+            </div>
+            <button class="add-btn" onclick="addToCart(1,'Lüks Yataq Dəsti',149,'https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142402_9755ddd0-6d66-4ac3-9436-fe2ad637f7a7_min.webp')">
+              <i class="fas fa-shopping-bag"></i>
+              <span data-az="Əlavə et" data-en="Add" data-ru="Добавить">Əlavə et</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pc" data-aos>
+        <div class="pc-img-wrap">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142405_fb0c498f-917f-4e38-8e93-0a0461482a99.png" alt="Premium Çarşaf"
+               onerror="handleImgError(this)"/>
+          <span class="pc-badge pc-badge-new" data-az="Yeni" data-en="New" data-ru="Новинка">Yeni</span>
+        </div>
+        <div class="pc-info">
+          <h3 data-az="Premium Çarşaf Dəsti" data-en="Premium Sheet Set" data-ru="Набор простыней">Premium Çarşaf Dəsti</h3>
+          <p data-az="Nəfəs alan mikrofiber toxuma" data-en="Breathable microfiber weave" data-ru="Дышащая микрофибра">Nəfəs alan mikrofiber toxuma</p>
+          <div class="pc-price-row">
+            <div>
+              <div class="pc-price">89 AZN</div>
+              <div class="pc-install">12 aya: 7.42 AZN/ay</div>
+            </div>
+            <button class="add-btn" onclick="addToCart(2,'Premium Çarşaf Dəsti',89,'https://images.unsplash.com/hf_20260618_142405_fb0c498f-917f-4e38-8e93-0a0461482a99_min.webp')">
+              <i class="fas fa-shopping-bag"></i>
+              <span data-az="Əlavə et" data-en="Add" data-ru="Добавить">Əlavə et</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pc" data-aos>
+        <div class="pc-img-wrap">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142407_3658ea9a-ac31-4bb6-8131-61d6b1a31e58.png" alt="Yataq Otağı Komplekti"
+               onerror="handleImgError(this)"/>
+        </div>
+        <div class="pc-info">
+          <h3 data-az="Yataq Komplekti" data-en="Bedroom Complete Set" data-ru="Комплект для спальни">Yataq Komplekti</h3>
+          <p data-az="Çarşaf + yorğan + yastıq üzü" data-en="Sheets + duvet + pillowcases" data-ru="Простынь + одеяло + наволочки">Çarşaf + yorğan + yastıq üzü</p>
+          <div class="pc-price-row">
+            <div>
+              <div class="pc-price">199 AZN</div>
+              <div class="pc-install">12 aya: 16.58 AZN/ay</div>
+            </div>
+            <button class="add-btn" onclick="addToCart(3,'Yataq Komplekti',199,'https://images.unsplash.com/hf_20260618_142407_3658ea9a-ac31-4bb6-8131-61d6b1a31e58_min.webp')">
+              <i class="fas fa-shopping-bag"></i>
+              <span data-az="Əlavə et" data-en="Add" data-ru="Добавить">Əlavə et</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pc" data-aos>
+        <div class="pc-img-wrap">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142409_4ccdf926-3e81-4ac7-8121-8da34b9ed892.png" alt="Dekorativ Yastıq"
+               onerror="handleImgError(this)"/>
+        </div>
+        <div class="pc-info">
+          <h3 data-az="Dekorativ Yastıq Dəsti" data-en="Decorative Pillow Set" data-ru="Декоративные подушки">Dekorativ Yastıq Dəsti</h3>
+          <p data-az="Kadife materialdan, 4 ədəd dəst" data-en="Velvet material, 4 piece set" data-ru="Из бархата, комплект 4 шт">Kadife materialdan, 4 ədəd dəst</p>
+          <div class="pc-price-row">
+            <div>
+              <div class="pc-price">65 AZN</div>
+              <div class="pc-install">12 aya: 5.42 AZN/ay</div>
+            </div>
+            <button class="add-btn" onclick="addToCart(4,'Dekorativ Yastıq Dəsti',65,'https://images.unsplash.com/hf_20260618_142409_4ccdf926-3e81-4ac7-8121-8da34b9ed892_min.webp')">
+              <i class="fas fa-shopping-bag"></i>
+              <span data-az="Əlavə et" data-en="Add" data-ru="Добавить">Əlavə et</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pc" data-aos>
+        <div class="pc-img-wrap">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142410_cdca1598-4090-43e6-a6d6-27944b1e4049.png" alt="Süfrə Dəsti"
+               onerror="handleImgError(this)"/>
+        </div>
+        <div class="pc-info">
+          <h3 data-az="Premium Süfrə Dəsti" data-en="Premium Table Set" data-ru="Премиум набор для стола">Premium Süfrə Dəsti</h3>
+          <p data-az="Naxışlı lüks süfrə örtüyü" data-en="Patterned luxury tablecloth" data-ru="Скатерть с узором">Naxışlı lüks süfrə örtüyü</p>
+          <div class="pc-price-row">
+            <div>
+              <div class="pc-price">55 AZN</div>
+              <div class="pc-install">12 aya: 4.58 AZN/ay</div>
+            </div>
+            <button class="add-btn" onclick="addToCart(5,'Premium Süfrə Dəsti',55,'https://images.unsplash.com/hf_20260618_142410_cdca1598-4090-43e6-a6d6-27944b1e4049_min.webp')">
+              <i class="fas fa-shopping-bag"></i>
+              <span data-az="Əlavə et" data-en="Add" data-ru="Добавить">Əlavə et</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pc" data-aos>
+        <div class="pc-img-wrap">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142412_3c6f930c-845e-4f89-8645-fc569117e26d.png" alt="Hamam Dəsti"
+               onerror="handleImgError(this)"/>
+          <span class="pc-badge pc-badge-sale" data-az="-15%" data-en="-15%" data-ru="-15%">-15%</span>
+        </div>
+        <div class="pc-info">
+          <h3 data-az="Lüks Hamam Dəsti" data-en="Luxury Bath Set" data-ru="Роскошный набор для ванны">Lüks Hamam Dəsti</h3>
+          <p data-az="Bambu + pambıq, ultra yumşaq" data-en="Bamboo + cotton, ultra soft" data-ru="Бамбук + хлопок, ультра мягкий">Bambu + pambıq, ultra yumşaq</p>
+          <div class="pc-price-row">
+            <div>
+              <div class="pc-price">79 AZN <del style="font-size:.8em;color:#666;font-weight:400">93 AZN</del></div>
+              <div class="pc-install">12 aya: 6.58 AZN/ay</div>
+            </div>
+            <button class="add-btn" onclick="addToCart(6,'Lüks Hamam Dəsti',79,'https://images.unsplash.com/hf_20260618_142412_3c6f930c-845e-4f89-8645-fc569117e26d_min.webp')">
+              <i class="fas fa-shopping-bag"></i>
+              <span data-az="Əlavə et" data-en="Add" data-ru="Добавить">Əlavə et</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CURTAINS ===== -->
+<section class="curtains" id="curtains">
+  <div class="container">
+    <div class="sec-head light" data-aos>
+      <div class="sec-label" data-az="Kolleksiya" data-en="Collection" data-ru="Коллекция">Kolleksiya</div>
+      <h2 data-az="Pərdə Kolleksiyası" data-en="Curtain Collection" data-ru="Коллекция штор">Pərdə Kolleksiyası</h2>
+      <div class="gold-line"><span></span><i class="fas fa-gem"></i><span></span></div>
+      <p data-az="Müasir interyer üçün ən zərif pərdə dizaynları" data-en="The most elegant curtain designs for modern interiors" data-ru="Самые элегантные дизайны штор для современного интерьера">Müasir interyer üçün ən zərif pərdə dizaynları</p>
+    </div>
+    <div class="curtain-grid">
+
+      <div class="cg-item tall" data-aos>
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142907_f1d137f6-a42f-45fa-8720-76229ba27189.png" alt="Klassik pərdə" onerror="handleImgError(this)"/>
+        <div class="cg-info">
+          <h4 data-az="Klassik Lüks Pərdə" data-en="Classic Luxury Curtain" data-ru="Классическая штора">Klassik Lüks Pərdə</h4>
+          <span class="cg-price">129 AZN</span>
+          <button class="cg-cart" onclick="addToCart(10,'Klassik Lüks Pərdə',129,'https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142907_f1d137f6-a42f-45fa-8720-76229ba27189_min.webp')">
+            <i class="fas fa-shopping-bag"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="cg-item" data-aos>
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142917_90a989f7-b1ef-42e2-a78c-f0ee7840b0b7.png" alt="Ağ pərdə" onerror="handleImgError(this)"/>
+        <div class="cg-info">
+          <h4 data-az="Ağ Tül Pərdə" data-en="White Sheer Curtain" data-ru="Белая тюль">Ağ Tül Pərdə</h4>
+          <span class="cg-price">79 AZN</span>
+          <button class="cg-cart" onclick="addToCart(11,'Ağ Tül Pərdə',79,'https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142917_90a989f7-b1ef-42e2-a78c-f0ee7840b0b7_min.webp')">
+            <i class="fas fa-shopping-bag"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="cg-item" data-aos>
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142929_3f910f39-1061-463d-ae41-eaa3ad9e17d3.png" alt="Salon pərdəsi" onerror="handleImgError(this)"/>
+        <div class="cg-info">
+          <h4 data-az="Modern Salon Pərdəsi" data-en="Modern Living Room" data-ru="Современная гостиная">Modern Salon Pərdəsi</h4>
+          <span class="cg-price">149 AZN</span>
+          <button class="cg-cart" onclick="addToCart(12,'Modern Salon Pərdəsi',149,'https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142929_3f910f39-1061-463d-ae41-eaa3ad9e17d3_min.webp')">
+            <i class="fas fa-shopping-bag"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="cg-item tall" data-aos>
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142932_359c306a-8115-4545-90de-207ef9e48eb6.jpeg" alt="Kadife pərdə" onerror="handleImgError(this)"/>
+        <div class="cg-info">
+          <h4 data-az="Kadife Blokaut Pərdə" data-en="Velvet Blackout Curtain" data-ru="Бархатная блокаут штора">Kadife Blokaut Pərdə</h4>
+          <span class="cg-price">189 AZN</span>
+          <button class="cg-cart" onclick="addToCart(13,'Kadife Blokaut Pərdə',189,'https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142932_359c306a-8115-4545-90de-207ef9e48eb6_min.webp')">
+            <i class="fas fa-shopping-bag"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="cg-item" data-aos>
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142943_9084fac0-88d8-4d7e-81f2-cbfd61a0df63.png" alt="Yataq otağı pərdəsi" onerror="handleImgError(this)"/>
+        <div class="cg-info">
+          <h4 data-az="Yataq Otağı Pərdəsi" data-en="Bedroom Curtain" data-ru="Штора для спальни">Yataq Otağı Pərdəsi</h4>
+          <span class="cg-price">109 AZN</span>
+          <button class="cg-cart" onclick="addToCart(14,'Yataq Otağı Pərdəsi',109,'https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142943_9084fac0-88d8-4d7e-81f2-cbfd61a0df63_min.webp')">
+            <i class="fas fa-shopping-bag"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="cg-item" data-aos>
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142950_5f71bc5e-9d32-4172-a7d3-872f5636a9ee.png" alt="Bej pərdə" onerror="handleImgError(this)"/>
+        <div class="cg-info">
+          <h4 data-az="Bej Elegance Pərdə" data-en="Beige Elegance Curtain" data-ru="Бежевая элегантная штора">Bej Elegance Pərdə</h4>
+          <span class="cg-price">99 AZN</span>
+          <button class="cg-cart" onclick="addToCart(15,'Bej Elegance Pərdə',99,'https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142950_5f71bc5e-9d32-4172-a7d3-872f5636a9ee_min.webp')">
+            <i class="fas fa-shopping-bag"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <a href="#contact" class="btn btn-gold" data-az="Xüsusi Ölçü Sifariş Et" data-en="Order Custom Size" data-ru="Заказать нестандартный размер">Xüsusi Ölçü Sifariş Et</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARTNERS ===== -->
+<section class="partners" id="partners">
+  <div class="container">
+    <div class="sec-head" data-aos>
+      <div class="sec-label" data-az="Biznes Əməkdaşlıq" data-en="Business Partnership" data-ru="Деловое партнёрство">Biznes Əməkdaşlıq</div>
+      <h2 data-az="Partnyorlarımız" data-en="Our Partners" data-ru="Наши партнёры">Partnyorlarımız</h2>
+      <div class="gold-line"><span></span><i class="fas fa-gem"></i><span></span></div>
+      <p data-az="Etibarlı tərəfdaşlarımız ilə birgə inkişaf edirik" data-en="Growing together with our trusted partners" data-ru="Растём вместе с нашими надёжными партнёрами">Etibarlı tərəfdaşlarımız ilə birgə inkişaf edirik</p>
+    </div>
+    <div class="partners-grid">
+
+      <div class="partner-card" data-aos>
+        <div class="partner-logo-wrap">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_144705_e2298467-7c1b-4c6b-86f0-476d0a8e751e.png" alt="Hazel" class="partner-logo-img hazel-img"/>
+        </div>
+        <div class="partner-info">
+          <h3>Hazel</h3>
+          <p data-az="Ev dekorasiyası və yaşam məhsulları" data-en="Home decoration and living products" data-ru="Домашний декор и товары для жизни">Ev dekorasiyası və yaşam məhsulları</p>
+          <span class="partner-badge" data-az="Rəsmi Tərəfdaş" data-en="Official Partner" data-ru="Официальный партнёр">Rəsmi Tərəfdaş</span>
+        </div>
+      </div>
+
+      <div class="partner-card" data-aos>
+        <div class="partner-logo-wrap">
+          <img src="https://www.singer.com/cdn/shop/files/Singer_175_Anniversary_Logo_Horizontal-WHT.svg?v=1770150188&width=600" alt="Singer" class="partner-logo-img singer-img"/>
+        </div>
+        <div class="partner-info">
+          <h3>Azerbaycan Singer</h3>
+          <p data-az="Tikiş maşınları və tekstil avadanlığı" data-en="Sewing machines and textile equipment" data-ru="Швейные машины и текстильное оборудование">Tikiş maşınları və tekstil avadanlığı</p>
+          <span class="partner-badge" data-az="Texniki Tərəfdaş" data-en="Technical Partner" data-ru="Технический партнёр">Texniki Tərəfdaş</span>
+        </div>
+      </div>
+
+      <a href="https://www.altohausgerate.com" target="_blank" class="partner-card" data-aos>
+        <div class="partner-logo-wrap">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_143951_d3272ce2-3218-4f6b-9b79-c2ea11187708.png" alt="Altohausgerate" class="partner-logo-img alto-img"/>
+        </div>
+        <div class="partner-info">
+          <h3>Altohausgeräte</h3>
+          <p data-az="Ev texnikası və avadanlıq brendləri" data-en="Home appliances and equipment brands" data-ru="Бренды бытовой техники">Ev texnikası və avadanlıq brendləri</p>
+          <span class="partner-badge" data-az="Distribütor Tərəfdaş" data-en="Distributor Partner" data-ru="Партнёр-дистрибьютор">Distribütor Tərəfdaş</span>
+        </div>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+  <div class="container">
+    <div class="sec-head" data-aos>
+      <div class="sec-label" data-az="Rəylər" data-en="Reviews" data-ru="Отзывы">Rəylər</div>
+      <h2 data-az="Müştərilərimiz Nə Deyir?" data-en="What Our Customers Say?" data-ru="Что говорят клиенты?">Müştərilərimiz Nə Deyir?</h2>
+      <div class="gold-line"><span></span><i class="fas fa-gem"></i><span></span></div>
+    </div>
+    <div class="t-grid">
+      <div class="t-card" data-aos>
+        <div class="t-stars">★★★★★</div>
+        <p data-az="&quot;Pərdələri sifariş etdim, keyfiyyəti inanılmazdır. Mənzilim tamamilə dəyişdi. Medina Home Tekstil-i hər kəsə tövsiyə edirəm!&quot;"
+           data-en="&quot;I ordered curtains, the quality is incredible. My apartment completely changed. I recommend Medina Home Tekstil to everyone!&quot;"
+           data-ru="&quot;Заказала шторы, качество невероятное. Квартира полностью преобразилась. Рекомендую Medina Home всем!&quot;">"Pərdələri sifariş etdim, keyfiyyəti inanılmazdır. Mənzilim tamamilə dəyişdi!"</p>
+        <div class="t-author">
+          <div class="t-ava">L</div>
+          <div><strong>Leyla Əliyeva</strong><span>Bakı</span></div>
+        </div>
+      </div>
+      <div class="t-card" data-aos>
+        <div class="t-stars">★★★★★</div>
+        <p data-az="&quot;Yataq dəstini aldım, ailəm çox bəyəndi. Material çox yumşaq, rəngi solmur. Növbəti sifarişim hazırdır!&quot;"
+           data-en="&quot;I bought the bed set, my family loved it. The material is very soft, the color doesn't fade. My next order is ready!&quot;"
+           data-ru="&quot;Купила постельный комплект, семья в восторге. Материал очень мягкий, цвет не линяет. Уже готовлю следующий заказ!&quot;">"Yataq dəstini aldım, ailəm çox bəyəndi. Material çox yumşaq, rəngi solmur!"</p>
+        <div class="t-author">
+          <div class="t-ava">N</div>
+          <div><strong>Nərmin Həsənova</strong><span>Sumqayıt</span></div>
+        </div>
+      </div>
+      <div class="t-card" data-aos>
+        <div class="t-stars">★★★★★</div>
+        <p data-az="&quot;Çatdırılma çox sürətli oldu! Pərdələr tam ölçümdə gəldi, dizaynı gözəldir. Qiymət-keyfiyyət nisbəti əladır.&quot;"
+           data-en="&quot;Delivery was very fast! Curtains came in exact size, design is beautiful. Price-quality ratio is excellent.&quot;"
+           data-ru="&quot;Доставка была очень быстрой! Шторы точного размера, дизайн красивый. Соотношение цена-качество отличное.&quot;">"Çatdırılma çox sürətli oldu! Pərdələr tam ölçümdə gəldi. Qiymət-keyfiyyət əladır."</p>
+        <div class="t-author">
+          <div class="t-ava">S</div>
+          <div><strong>Sevinc Məmmədova</strong><span>Gəncə</span></div>
+        </div>
+      </div>
+    </div>
+
+  <div class="t-review-cta">
+    <button class="btn-review-open" id="openReviewModal">
+      <i class="fas fa-pen"></i> Rəy bildir
+    </button>
+  </div>
+</div>
+</section>
+
+<!-- ===== REVIEW MODAL ===== -->
+<div class="rv-overlay" id="rvOverlay"></div>
+<div class="rv-modal" id="rvModal" role="dialog" aria-modal="true">
+  <div class="rv-modal-inner">
+    <button class="rv-close" id="rvClose"><i class="fas fa-times"></i></button>
+    <h3><i class="fas fa-star"></i> Rəy Bildir</h3>
+    <form class="rf" id="reviewForm">
+      <div class="fg-row">
+        <div class="fg">
+          <label>Adınız</label>
+          <input type="text" id="rv-name" placeholder="Adınızı daxil edin" required/>
+        </div>
+        <div class="fg">
+          <label>Şəhər</label>
+          <input type="text" id="rv-city" placeholder="Bakı"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Qiymətləndirmə</label>
+        <div class="star-picker" id="starPicker">
+          <span class="sp-star" data-val="1">★</span>
+          <span class="sp-star" data-val="2">★</span>
+          <span class="sp-star" data-val="3">★</span>
+          <span class="sp-star" data-val="4">★</span>
+          <span class="sp-star" data-val="5">★</span>
+        </div>
+        <input type="hidden" id="rv-stars" value="5"/>
+      </div>
+      <div class="fg">
+        <label>Rəyiniz</label>
+        <textarea id="rv-text" rows="3" placeholder="Məhsul haqqında fikirlərinizi yazın..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-gold btn-full">
+        <i class="fas fa-paper-plane"></i> Rəy Göndər
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="sec-head" data-aos>
+      <div class="sec-label" data-az="Sifariş & Əlaqə" data-en="Order & Contact" data-ru="Заказ и контакт">Sifariş & Əlaqə</div>
+      <h2 data-az="Bizimlə Əlaqə" data-en="Contact Us" data-ru="Свяжитесь с нами">Bizimlə Əlaqə</h2>
+      <div class="gold-line"><span></span><i class="fas fa-gem"></i><span></span></div>
+    </div>
+    <div class="contact-layout">
+      <div class="ci" data-aos>
+        <h3 data-az="Sifariş vermək üçün" data-en="To place an order" data-ru="Для размещения заказа">Sifariş vermək üçün</h3>
+        <div class="ci-items">
+          <a href="https://wa.me/994507775622" target="_blank" class="ci-item ci-wa">
+            <i class="fab fa-whatsapp"></i>
+            <div>
+              <strong>WhatsApp</strong>
+              <span data-az="Sifariş üçün yazın" data-en="Write to order" data-ru="Напишите для заказа">Sifariş üçün yazın</span>
+            </div>
+            <i class="fas fa-chevron-right ci-arrow"></i>
+          </a>
+          <a href="https://www.instagram.com/medina_home_textil/" target="_blank" class="ci-item ci-ig">
+            <i class="fab fa-instagram"></i>
+            <div>
+              <strong>Instagram</strong>
+              <span>@medina_home_textil</span>
+            </div>
+            <i class="fas fa-chevron-right ci-arrow"></i>
+          </a>
+          <a href="tel:+994507775622" class="ci-item ci-phone">
+            <i class="fas fa-phone-alt"></i>
+            <div>
+              <strong data-az="Telefon" data-en="Phone" data-ru="Телефон">Telefon</strong>
+              <span>+994 50 777 56 22</span>
+            </div>
+            <i class="fas fa-chevron-right ci-arrow"></i>
+          </a>
+          <div class="ci-item ci-loc">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <strong data-az="Ölkə" data-en="Country" data-ru="Страна">Ölkə</strong>
+              <span>🇦🇿 Azərbaycan</span>
+            </div>
+          </div>
+        </div>
+        <div class="pay-methods-box">
+          <p data-az="Ödəniş üsulları:" data-en="Payment methods:" data-ru="Способы оплаты:">Ödəniş üsulları:</p>
+          <div class="pm-row">
+            <div class="pm-visa">VISA</div>
+            <div class="pm-mc"><span>M</span><span>C</span></div>
+            <div class="pm-cash" data-az="Nağd" data-en="Cash" data-ru="Наличные">Nağd</div>
+            <div class="pm-installment" data-az="12 aya böl" data-en="12 months" data-ru="12 месяцев">12 aya böl</div>
+          </div>
+        </div>
+      </div>
+      <div class="cf-wrap" data-aos>
+        <form class="cf" id="contactForm">
+          <h3 data-az="Sifariş Forması" data-en="Order Form" data-ru="Форма заказа">Sifariş Forması</h3>
+          <div class="fg">
+            <label data-az="Adınız" data-en="Your Name" data-ru="Ваше имя">Adınız</label>
+            <input type="text" data-az-placeholder="Adınızı daxil edin" data-en-placeholder="Enter your name" data-ru-placeholder="Введите ваше имя" placeholder="Adınızı daxil edin" required/>
+          </div>
+          <div class="fg">
+            <label data-az="Telefon" data-en="Phone" data-ru="Телефон">Telefon</label>
+            <input type="tel" placeholder="+994 50 777 56 22" required/>
+          </div>
+          <div class="fg">
+            <label data-az="Sifariş / Sual" data-en="Order / Question" data-ru="Заказ / Вопрос">Sifariş / Sual</label>
+            <textarea rows="5" data-az-placeholder="Hansı məhsulu sifariş etmək istəyirsiniz?" data-en-placeholder="Which product would you like to order?" data-ru-placeholder="Какой товар хотите заказать?" placeholder="Hansı məhsulu sifariş etmək istəyirsiniz?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold btn-full">
+            <i class="fas fa-paper-plane"></i>
+            <span data-az="Göndər" data-en="Send" data-ru="Отправить">Göndər</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="fg-brand">
+          <a href="#hero" class="logo" style="margin-bottom:16px;display:inline-flex">
+            <img src="medina-logo.png" alt="Medina Home Tekstil" class="logo-img"/>
+          </a>
+          <p data-az="Azərbaycanın ən keyfiyyətli ev tekstili və pərdə brendlərindən biri." data-en="One of Azerbaijan's highest quality home textile and curtain brands." data-ru="Один из лучших брендов домашнего текстиля в Азербайджане.">Azərbaycanın ən keyfiyyətli ev tekstili və pərdə brendlərindən biri.</p>
+          <div class="f-social">
+            <a href="https://www.instagram.com/medina_home_textil/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/994507775622" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="fg-links">
+          <h5 data-az="Keçidlər" data-en="Links" data-ru="Ссылки">Keçidlər</h5>
+          <a href="#products" data-az="Məhsullar" data-en="Products" data-ru="Товары">Məhsullar</a>
+          <a href="#curtains" data-az="Pərdələr" data-en="Curtains" data-ru="Шторы">Pərdələr</a>
+          <a href="#partners" data-az="Partnyorlar" data-en="Partners" data-ru="Партнёры">Partnyorlar</a>
+          <a href="#about" data-az="Haqqımızda" data-en="About" data-ru="О нас">Haqqımızda</a>
+        </div>
+        <div class="fg-links">
+          <h5 data-az="Xidmətlər" data-en="Services" data-ru="Услуги">Xidmətlər</h5>
+          <a href="#curtains" data-az="Pərdə Sifarişi" data-en="Curtain Order" data-ru="Заказ штор">Pərdə Sifarişi</a>
+          <a href="#products" data-az="Tekstil Satışı" data-en="Textile Sales" data-ru="Продажа текстиля">Tekstil Satışı</a>
+          <a href="#contact" data-az="Konsultasiya" data-en="Consultation" data-ru="Консультация">Konsultasiya</a>
+          <a href="#contact" data-az="Çatdırılma" data-en="Delivery" data-ru="Доставка">Çatdırılma</a>
+        </div>
+        <div class="fg-contact">
+          <h5 data-az="Əlaqə" data-en="Contact" data-ru="Контакт">Əlaqə</h5>
+          <div class="fc-item"><i class="fas fa-phone-alt"></i><span>+994 50 777 56 22</span></div>
+          <div class="fc-item"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></div>
+          <div class="fc-item"><i class="fab fa-instagram"></i><span>@medina_home_textil</span></div>
+          <div class="fc-item"><i class="fas fa-map-marker-alt"></i><span>🇦🇿 Azərbaycan</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="fb-inner">
+        <div class="mia-badge">
+          <span>🇦🇿</span>
+          <span class="mia-text">MADE IN AZERBAIJAN</span>
+        </div>
+        <div class="fb-pay">
+          <div class="pay-card-visa">VISA</div>
+          <div class="pay-card-mc"><span>M</span><span>C</span></div>
+        </div>
+        <p class="fb-copy">© 2026 Medina Home Tekstil. <span data-az="Bütün hüquqlar qorunur." data-en="All rights reserved." data-ru="Все права защищены.">Bütün hüquqlar qorunur.</span></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose"><i class="fas fa-times"></i></button>
+  <div class="lb-wrap">
+    <img id="lbImg" src="" alt=""/>
+    <div id="lbCaption" class="lb-caption"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

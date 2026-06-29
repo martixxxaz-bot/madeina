@@ -517,3 +517,224 @@ renderReviews();
 // ====== INIT ======
 setLang(currentLang);
 renderCart();
+
+// ================================================
+//  21ST.DEV PRO MAX — Particle · Cursor · Spotlight
+// ================================================
+
+// ====== HERO GOLD DUST PARTICLES ======
+(function initHeroParticles() {
+  const canvas = document.querySelector('.hero-particles');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    const h = canvas.closest('.hero') || canvas.parentElement;
+    canvas.width  = h.offsetWidth;
+    canvas.height = h.offsetHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const COUNT = 110;
+  const pool  = [];
+
+  function mkP() {
+    return {
+      x:        Math.random() * canvas.width,
+      y:        canvas.height + 10,
+      r:        Math.random() * 2 + 0.4,
+      vy:       -(Math.random() * 0.65 + 0.2),
+      vx:       (Math.random() - 0.5) * 0.3,
+      alpha:    Math.random() * 0.55 + 0.1,
+      life:     0,
+      maxLife:  Math.random() * 260 + 120,
+      seed:     Math.random() * 6.28,
+      goldR:    Math.floor(Math.random() * 30 + 188),
+    };
+  }
+
+  for (let i = 0; i < COUNT; i++) {
+    const p = mkP();
+    p.y = Math.random() * canvas.height;
+    p.life = Math.random() * p.maxLife;
+    pool.push(p);
+  }
+
+  let raf = null;
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (const p of pool) {
+      p.life++;
+      if (p.life >= p.maxLife) {
+        Object.assign(p, mkP());
+        p.life = 0;
+        continue;
+      }
+
+      p.x += p.vx + Math.sin(p.life * 0.028 + p.seed) * 0.28;
+      p.y += p.vy;
+
+      const phase = p.life / p.maxLife;
+      let a = p.alpha;
+      if (phase < 0.12) a *= phase / 0.12;
+      if (phase > 0.80) a *= (1 - phase) / 0.2;
+
+      const g = Math.floor(p.goldR * 0.78);
+
+      if (p.r > 1.4) {
+        const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+        grd.addColorStop(0, `rgba(${p.goldR},${g},35,${a * 0.18})`);
+        grd.addColorStop(1, `rgba(${p.goldR},${g},35,0)`);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2);
+        ctx.fillStyle = grd;
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.goldR},${g},40,${a})`;
+      ctx.fill();
+    }
+
+    raf = requestAnimationFrame(tick);
+  }
+
+  // Pause when hero leaves viewport (performance)
+  const visObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      if (!raf) tick();
+    } else {
+      cancelAnimationFrame(raf);
+      raf = null;
+    }
+  });
+  visObs.observe(canvas);
+  tick();
+})();
+
+// ====== CUSTOM CURSOR ======
+(function initCursor() {
+  if (window.matchMedia('(hover: none)').matches) return;
+
+  const dot  = document.querySelector('.cursor-dot');
+  const ring = document.querySelector('.cursor-ring');
+  if (!dot || !ring) return;
+
+  let mx = -300, my = -300;
+  let rx = -300, ry = -300;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX;
+    my = e.clientY;
+    dot.style.left = mx + 'px';
+    dot.style.top  = my + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.1;
+    ry += (my - ry) * 0.1;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  document.querySelectorAll('a,button,.pc,.t-card,.partner-card,.cg-item,.add-btn,.h-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  document.addEventListener('mousedown', () => document.body.classList.add('cursor-clicking'));
+  document.addEventListener('mouseup',   () => document.body.classList.remove('cursor-clicking'));
+
+  // Hide native cursor
+  document.documentElement.style.cursor = 'none';
+  document.querySelectorAll('a,button,input,textarea').forEach(el => el.style.cursor = 'none');
+})();
+
+// ====== HERO SPOTLIGHT (follows mouse) ======
+(function initHeroSpotlight() {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  hero.style.setProperty('--mx', '50%');
+  hero.style.setProperty('--my', '50%');
+
+  hero.addEventListener('mousemove', e => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width  * 100).toFixed(1) + '%');
+    hero.style.setProperty('--my', ((e.clientY - r.top)  / r.height * 100).toFixed(1) + '%');
+  });
+})();
+
+// ====== EXPANDABLE TABS — Product Category Filter ======
+(function initExpandableTabs() {
+  const tabsEl = document.getElementById('prodTabs');
+  if (!tabsEl) return;
+
+  const tabs  = tabsEl.querySelectorAll('.exp-tab[data-filter]');
+  const cards = document.querySelectorAll('.pc[data-category]');
+
+  function filterProducts(filter) {
+    cards.forEach(card => {
+      const match = filter === 'all' || card.dataset.category === filter;
+
+      if (match) {
+        card.classList.remove('et-out');
+        // Small delay so browser repaints before opacity transition
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => card.classList.remove('et-hidden'));
+        });
+      } else {
+        card.classList.add('et-hidden');
+        card.addEventListener('transitionend', function hide(e) {
+          if (e.propertyName !== 'opacity') return;
+          // Only hide if still not matching
+          if (card.dataset.category !== filter && filter !== 'all') {
+            card.classList.add('et-out');
+          }
+          card.removeEventListener('transitionend', hide);
+        });
+      }
+    });
+  }
+
+  function setActiveTab(tab) {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    filterProducts(tab.dataset.filter);
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', e => {
+      e.stopPropagation();
+      setActiveTab(tab);
+    });
+  });
+
+  // Click outside → reset to "all"
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.exp-tabs')) {
+      const allTab = tabsEl.querySelector('[data-filter="all"]');
+      if (allTab && !allTab.classList.contains('active')) {
+        setActiveTab(allTab);
+      }
+    }
+  });
+})();
+
+// ====== MAGNETIC BUTTONS ======
+document.querySelectorAll('.btn-gold, .btn-wa').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r  = btn.getBoundingClientRect();
+    const dx = (e.clientX - r.left - r.width  / 2) * 0.22;
+    const dy = (e.clientY - r.top  - r.height / 2) * 0.22;
+    btn.style.transform = `translate(${dx}px,${dy}px) scale(1.02)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = '';
+    btn.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1), box-shadow .3s ease';
+    setTimeout(() => btn.style.transition = '', 500);
+  });
+});

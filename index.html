@@ -13,6 +13,13 @@
 </head>
 <body>
 
+<!-- CURSOR -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- NOISE GRAIN -->
+<div class="noise-overlay"></div>
+
 <!-- ===== TOPBAR ===== -->
 <div class="topbar">
   <div class="container">
@@ -115,7 +122,15 @@
   <div class="hero-img">
     <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260614_182135_38097c94-aa41-4eff-ac9b-490e08d8bf5f.png" alt="Medina Home Tekstil" onerror="this.parentElement.classList.add('hero-fallback')"/>
   </div>
+  <!-- Aurora orbs -->
+  <div class="hero-aurora">
+    <div class="h-orb h-orb-1"></div>
+    <div class="h-orb h-orb-2"></div>
+    <div class="h-orb h-orb-3"></div>
+  </div>
   <div class="hero-overlay"></div>
+  <!-- Gold dust particles -->
+  <canvas class="hero-particles"></canvas>
   <div class="hero-content">
     <div class="hero-badge">
       <span>🇦🇿</span>
@@ -205,9 +220,31 @@
       <h2 data-az="Tekstil Məhsulları" data-en="Textile Products" data-ru="Текстильные изделия">Tekstil Məhsulları</h2>
       <div class="gold-line"><span></span><i class="fas fa-gem"></i><span></span></div>
     </div>
+    <!-- ===== EXPANDABLE TABS FILTER ===== -->
+    <div class="et-bar" data-aos>
+      <div class="exp-tabs" id="prodTabs">
+        <button class="exp-tab active" data-filter="all">
+          <i class="fas fa-border-all"></i><span class="ett" data-az="Hamısı" data-en="All" data-ru="Все">Hamısı</span>
+        </button>
+        <button class="exp-tab" data-filter="yataq">
+          <i class="fas fa-bed"></i><span class="ett" data-az="Yataq" data-en="Bedroom" data-ru="Спальня">Yataq</span>
+        </button>
+        <button class="exp-tab" data-filter="hamam">
+          <i class="fas fa-shower"></i><span class="ett" data-az="Hamam" data-en="Bath" data-ru="Ванная">Hamam</span>
+        </button>
+        <div class="et-sep"></div>
+        <button class="exp-tab" data-filter="sufre">
+          <i class="fas fa-utensils"></i><span class="ett" data-az="Süfrə" data-en="Table" data-ru="Стол">Süfrə</span>
+        </button>
+        <button class="exp-tab" data-filter="dekor">
+          <i class="fas fa-couch"></i><span class="ett" data-az="Dekor" data-en="Decor" data-ru="Декор">Dekor</span>
+        </button>
+      </div>
+    </div>
+
     <div class="products-grid">
 
-      <div class="pc" data-aos>
+      <div class="pc" data-aos data-category="yataq">
         <div class="pc-img-wrap">
           <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142402_9755ddd0-6d66-4ac3-9436-fe2ad637f7a7.png" alt="Lüks Yataq Dəsti"
                onerror="handleImgError(this)"/>
@@ -229,7 +266,7 @@
         </div>
       </div>
 
-      <div class="pc" data-aos>
+      <div class="pc" data-aos data-category="yataq">
         <div class="pc-img-wrap">
           <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142405_fb0c498f-917f-4e38-8e93-0a0461482a99.png" alt="Premium Çarşaf"
                onerror="handleImgError(this)"/>
@@ -251,7 +288,7 @@
         </div>
       </div>
 
-      <div class="pc" data-aos>
+      <div class="pc" data-aos data-category="yataq">
         <div class="pc-img-wrap">
           <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142407_3658ea9a-ac31-4bb6-8131-61d6b1a31e58.png" alt="Yataq Otağı Komplekti"
                onerror="handleImgError(this)"/>
@@ -272,7 +309,7 @@
         </div>
       </div>
 
-      <div class="pc" data-aos>
+      <div class="pc" data-aos data-category="dekor">
         <div class="pc-img-wrap">
           <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142409_4ccdf926-3e81-4ac7-8121-8da34b9ed892.png" alt="Dekorativ Yastıq"
                onerror="handleImgError(this)"/>
@@ -293,7 +330,7 @@
         </div>
       </div>
 
-      <div class="pc" data-aos>
+      <div class="pc" data-aos data-category="sufre">
         <div class="pc-img-wrap">
           <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142410_cdca1598-4090-43e6-a6d6-27944b1e4049.png" alt="Süfrə Dəsti"
                onerror="handleImgError(this)"/>
@@ -314,7 +351,7 @@
         </div>
       </div>
 
-      <div class="pc" data-aos>
+      <div class="pc" data-aos data-category="hamam">
         <div class="pc-img-wrap">
           <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DlKIUm8cYnhkf6OJkuhIj5Sk9M/hf_20260618_142412_3c6f930c-845e-4f89-8645-fc569117e26d.png" alt="Hamam Dəsti"
                onerror="handleImgError(this)"/>
